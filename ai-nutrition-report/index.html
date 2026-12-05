@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Personal AI Meal Nutrition Report | Free from The ADHD Performance Lab</title>
+<meta name="description" content="One copy and paste prompt that turns a single day of eating into a personal report on the nutrients your ADHD brain needs for focus and follow through.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Your Personal AI Meal Nutrition Report">
+<meta property="og:description" content="One copy and paste prompt that turns a single day of eating into a personal report on the nutrients your ADHD brain needs for focus and follow through.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=20261125f">
+</head>
+<body class="coaching squeeze">
+<div class="page">
+<main>
+
+<section id="top" class="hero">
+<div class="hero-inner">
+<div class="hi">Free AI nutrition check</div>
+<h1>Your Personal AI Meal <span class="hl">Nutrition Report.</span></h1>
+<p class="lede">One copy and paste prompt that turns a single day of eating into a personal report on the nutrients your ADHD brain needs for focus and follow through.</p>
+</div>
+</section>
+
+<section class="sq-sec" style="padding-top:32px;padding-bottom:96px">
+<div class="wrap">
+<div class="sq-box">
+
+<div class="sq-guide">
+<img class="sq-cover-img" src="../images/nutrition-check-hero.jpg" alt="Check your ADHD plate, the AI Nutrition Check guide cover showing what you get back" width="602" height="646" style="max-width:440px;border-radius:18px">
+</div>
+
+<div class="sq-form-col">
+<h2>Put your name and email below and I’ll send you the prompt.</h2>
+<!-- TODO connect to Kit form "AI Nutrition Check" once created -->
+<form class="sq-form" action="https://app.kit.com/forms/NUTRITION_CHECK_FORM_ID/subscriptions" method="post" data-kit-form>
+<label class="sr" for="nc-name">First name</label>
+<input id="nc-name" class="field" type="text" name="fields[first_name]" placeholder="First name" autocomplete="given-name" required>
+<label class="sr" for="nc-email">Email</label>
+<input id="nc-email" class="field" type="email" name="email_address" placeholder="Email" autocomplete="email" required>
+<button class="btn btn-grad" type="submit">Send me the prompt →</button>
+<p class="sq-note">You’ll also get ADHD 4 Minute Fridays, one short email every Friday. Feel free to unsubscribe at any time.</p>
+</form>
+<p class="sq-thanks" hidden>You’re in. Check your inbox and confirm your email so I can send you the AI Nutrition Check.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+</div>
+<script>
+document.querySelectorAll('.sq-form[data-kit-form]').forEach(function(f){
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = f.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(f.action, {method:'POST', body:new FormData(f), mode:'no-cors'})
+      .then(function(){
+        f.hidden = true; var h = f.parentNode.querySelector('h2'); if (h) h.hidden = true;
+        f.parentNode.querySelector('.sq-thanks').hidden = false;
+      })
+      .catch(function(){ f.submit(); });
+  });
+});
+</script>
+</body>
+</html>
